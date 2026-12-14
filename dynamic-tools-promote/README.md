@@ -86,7 +86,7 @@ Moonshot 官方支持一种「动态加载工具」写法——把工具定义�
 
 ```bash
 napi plugin-upload ./plugin.js
-napi plugin-activate dynamic-tools-promote 1.0.0
+napi plugin-activate dynamic-tools-promote 1.0.1
 ```
 
 然后在管理 API 创建实例：

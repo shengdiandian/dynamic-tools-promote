@@ -6,7 +6,7 @@ export const meta = {
     en: "Moves tools declared inside messages[] (Kimi dynamic tool loading) into the top-level tools field, so upstreams that only read top-level tools can still see them",
     zh: "把 Kimi 动态加载工具（messages 内的 system.tools 声明）提取并合并到请求顶层 tools 字段，兼容只读顶层 tools 的上游渠道",
   },
-  version: "1.0.0",
+  version: "1.0.1",
   author: { name: "DZAI" },
   website: "https://api.xaqianhao.com",
 };
