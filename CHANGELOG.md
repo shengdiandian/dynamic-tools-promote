@@ -1,40 +1,25 @@
+---
+changelogVersion: 1
+plugin: "shengdiandian_dyntools"
+version: "1.0.1"
+locale: "en"
+translations:
+  zh-CN: CHANGELOG.zh-CN.md
+---
 # Changelog
 
-All notable changes to this project will be documented in this file.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
-## [Unreleased]
-
-## [1.0.1] - 2026-12-14
-
-### Changed
-
-- `meta.key` 由 `dynamic-tools-promote` 改为 `shengdiandian_dyntools`，符合 GitHub 插件仓库命名规范
-- `meta.author` 由 `多栈科技` 改为 `DZAI`
-- 补全 README：支持范围、渠道配置要求、计费说明、完整请求示例
-- 新增 CHANGELOG.md
-
-### Notes
-
-- 本次仅元数据与文档变更，插件逻辑与 1.0.0 完全一致
-- **升级需同步更新插件实例的 `plugin` 字段**，否则实例将无法匹配到插件
-
-## [1.0.0] - 2026-12-13
+## [1.0.1]
 
 ### Added
 
-- 初始版本
-- 从 `messages[]` 中提取带 `tools` 的条目并合并到请求顶层 `tools` 字段
-- 倒序删除消息条目内的 `tools`，避免删除后索引偏移
-- 有 `content` 时只摘除 `tools` 字段，无 `content` 时整条删除
-- 客户端已有顶层 `tools` 时追加合并而非覆盖
-- 兼容上游原生支持动态加载的场景（不会产生额外 patch）
-- 兼容客户端直接使用顶层 `tools` 的场景（检测不到目标条目时不动作）
+- Requests that declare tools inside `messages` now reach upstreams that only read the top-level `tools` field, so `tool_choice: "required"` produces a real tool call instead of a silent answer.
+- Tools already present at the top level are merged with the extracted ones instead of being replaced.
 
-### 实测
+### Changed
 
-- 未启用：`tool_calls = 0`，模型直接口算 `23 × 47 = 1081`
-- 启用后：`tool_calls = 1`，正确调用 `Calculator({"expr": "23 * 47"})`，`finish_reason = tool_calls`
-- 连测 5 次全部成功
+- The plugin key is now `shengdiandian_dyntools`, shortened to stay within the gateway's 30-character limit.
+- The usage guide now documents the supported models, the channel setup and the token cost of promoting tools.
+
+### Migration
+
+- Gateways that installed version 1.0.0 must change the `plugin` field of their plugin instance to `shengdiandian_dyntools`, otherwise the instance matches no installed plugin.
