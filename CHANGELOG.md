@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `meta.key` 由 `dynamic-tools-promote` 改为 `shengdiandian_dynamic-tools-promote`，符合 GitHub 插件仓库命名规范
+- `meta.key` 由 `dynamic-tools-promote` 改为 `shengdiandian_dyntools`，符合 GitHub 插件仓库命名规范
 - `meta.author` 由 `多栈科技` 改为 `DZAI`
 - 补全 README：支持范围、渠道配置要求、计费说明、完整请求示例
 - 新增 CHANGELOG.md

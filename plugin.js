@@ -1,6 +1,6 @@
 export const meta = {
   apiVersion: 1,
-  key: "shengdiandian_dynamic-tools-promote",
+  key: "shengdiandian_dyntools",
   name: { en: "Promote dynamic tools", zh: "动态工具提升" },
   description: {
     en: "Moves tools declared inside messages[] (Kimi dynamic tool loading) into the top-level tools field, so upstreams that only read top-level tools can still see them",

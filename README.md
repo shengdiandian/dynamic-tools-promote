@@ -56,7 +56,7 @@ Moonshot 官方支持一种「动态加载工具」写法——把工具定义�
 {
   "id": "rp_dyntools",
   "name": "动态工具提升",
-  "plugin": "shengdiandian_dynamic-tools-promote",
+  "plugin": "shengdiandian_dyntools",
   "enabled": true,
   "global": false,
   "groups": ["kimi-k3.1", "k3独享-七牛", "k3独享", "kimi独享", "kimi"],
@@ -223,7 +223,7 @@ curl https://your-gateway.example.com/v1/chat/completions \
 napi plugin-upload ./plugin.js
 
 # 激活（版本号必须与 release 标签一致）
-napi plugin-activate shengdiandian_dynamic-tools-promote 1.0.1
+napi plugin-activate shengdiandian_dyntools 1.0.1
 ```
 
 然后按上文「插件实例配置」创建实例。
